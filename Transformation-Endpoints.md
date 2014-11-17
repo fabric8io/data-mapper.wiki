@@ -50,9 +50,11 @@ Invoking the transformation component using a producer endpoint allows for one-l
 
 ## Implementation Notes
 **Execution**
+
 We need to trigger execution of 1-3 processors (unmarshal, convertBodyTo, marshal) when a message is sent to the transform component via a producer endpoint.  What is the best way to coordinate this internally in the component?  One way would be to create a RouteDefinition when the endpoint is created which contains the relevant processing steps based on the endpoint configuration.  When the endpoint is invoked, we would simply call that route.  I'm sure there's a fancier/cleaner way of handling this, so please suggest alternatives.
 
 **Consumer Endpoint**
+
 Interested in thoughts on whether the transform component should support a consumer endpoint, e.g.
 ```
 <route>
