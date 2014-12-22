@@ -1,6 +1,6 @@
 ## Prerequisites
 * Eclipse or JBDS Installed.  We recommend [JBoss Developer Studio 8](http://tools.jboss.org/downloads/).
-* JBoss Fuse Tooling Apache Camel Editor which is available from the [JBTIS Update Site](http://download.jboss.org/jbosstools/updates/development/luna/integration-stack/).
+* JBoss Fuse Tooling Apache Camel Editor feature installed in your IDE.  If not present already, this feature is available from the [JBTIS Update Site](http://download.jboss.org/jbosstools/updates/development/luna/integration-stack/).
 
 ## Installing Data Transformation Tooling
 Data Transformation tooling is currently distributed as an offline site assembly archive.  Follow these steps to install the tooling into your IDE:
