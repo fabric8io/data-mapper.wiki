@@ -11,10 +11,12 @@ If you are looking to contribute, you likely want to fork the repo into your Git
 As an end user, you don't need to build anything except the camel-transform component:
 ```
 > cd data-mapper/camel/components/camel-transform
+> git checkout -q 1.0.0.m2
 > mvn clean install
 ```
 If you want to hack at the source and/or make a contribution, then building at the top-level of the project is recommended instead of the above:
 ```
 > cd data-mapper
+> git checkout -q 1.0.0.m2
 > mvn clean install
 ```
