@@ -5,7 +5,7 @@ Transformation from any type to any other type is possible in Camel using a comb
 * _Marshalling_ from a Java object into a native format
 
 As an example, the following Camel route defines a transformation from XML to JSON:
-```
+```xml
 <route>
   <from uri="direct:xml2json"/>
   <unmarshal ref="jaxb"/>
@@ -21,20 +21,21 @@ The transformation component provides endpoints which can be configured to perfo
 
 **URI format**
 ```
-transform:tranform-id[?options]
+transform:transform-id[?options]
 ```
 
 **Options**
 
 Name | Description
 ---- | -----------
-unmarshaller | id of a Camel data-format which configures unmarshalling of a native format to a Java object
-marshaller | id of a Camel data-format which configures marshalling of a Java object to a native format
+unmarshalId | id of a Camel data-format which configures unmarshalling of a native format to a Java object
+marshalId | id of a Camel data-format which configures marshalling of a Java object to a native format
 mapTo | fully-qualified name of the target model class
+mapFrom | fully-qualified name of the source model class
 
 ### Producer Endpoints
 Invoking the transformation component using a producer endpoint allows for one-line definition of data transformation.  The following example demonstrates how a producer endpoint could be used to perform transformation from XML to JSON within a route:
-```
+```xml
 <camelContext xmlns="http://camel.apache.org/schema/spring">
   <dataFormats>
     <json id="json" library="Jackson"/>
@@ -42,31 +43,22 @@ Invoking the transformation component using a producer endpoint allows for one-l
   </dataFormats>
   <route>
     <from uri="file:input?fileName=abc-order.xml"/>
-    <to uri="transform:xmlToJson?unmarshaller=jaxb&mapTo=org.example.XYZOrder&marshaller=json"/>
+    <to uri="transform:xml2json?sourceModel=abcorder.ABCOrder&amp;targetModel=xyzorderschema.XyzOrderSchema&amp;marshalId=transform-json&amp;unmarshalId=abcorder"/>
     <to uri="file:output?fileName=xyz-order.json"/>
   </route>
 </camelContext>
 ```
 
-## Implementation Notes
-**Execution**
+### Additional Notes
+It's a good idea to externalize to decouple the configuration of a transformation endpoint from the actual producer call in a route.  This allows transformation endpoints to be easily reused from multiple routes and also makes it much easier to unit test transformations without repeating/duplicating configuration.  The Data Mapper tooling will automatically create an <endpoint> definition in the Camel Context configuration for this purpose, e.g.
 
-We need to trigger execution of 1-3 processors (unmarshal, convertBodyTo, marshal) when a message is sent to the transform component via a producer endpoint.  What is the best way to coordinate this internally in the component?  One way would be to create a RouteDefinition when the endpoint is created which contains the relevant processing steps based on the endpoint configuration.  When the endpoint is invoked, we would simply call that route.  I'm sure there's a fancier/cleaner way of handling this, so please suggest alternatives.
-
-**Consumer Endpoint**
-
-Interested in thoughts on whether the transform component should support a consumer endpoint, e.g.
+```xml
+<camelContext xmlns="http://camel.apache.org/schema/spring">
+  <endpoint uri="transform:xml2json?sourceModel=abcorder.ABCOrder&amp;targetModel=xyzorderschema.XyzOrderSchema&amp;marshalId=transform-json&amp;unmarshalId=abcorder" id="xml2json"/>
+  <route>
+    <from uri="file:input?fileName=abc-order.xml"/>
+    <to uri="ref:xml2json"/>
+    <to uri="file:output?fileName=xyz-order.json"/>
+  </route>
+</camelContext>
 ```
-<route>
-  <from uri="transform:xml2json"/>
-  <unmarshal ref="jaxb"/>
-  <convertBodyTo type="org.example.XYZOrder"/>
-  <marshal ref="json"/>
-</route>
-```
-From what I can see, there are a number of capabilities available with consumer endpoints that will not be possible with a producer-only endpoint approach:
-* If the user wants to "fine tune" any of the transformation steps (e.g. inserting a processor between one of the steps), then they need to be able to modify the route definition.  I suppose we could add a callback of some sort that is triggered for producer endpoints and allows the user to inject some code between each step.
-* With a consumer endpoint, unit testing is just a matter of using a producer template to invoke a transformation by name.  AFAICT, we can't invoke a producer endpoint directly from the test framework, so we'll need to either copy the endpoint config into the test itself or devise a test framework extension which can find a transform endpoint by its id and invoke it directly.
-* If a transformation is invoked from multiple routes, then the producer endpoint configuration needs to be copied or externalized (e.g. stashed in a property).  Both of those options are not ideal from a usability standpoint, IMO.
-* It seems like there's better existing support in the IDE for debugging routes than for a single endpoint.  It's quite possible we will have transform-specific debugging support in the tooling at some point, but that's down the road and we should try to make use of any existing support we can right now.
-
