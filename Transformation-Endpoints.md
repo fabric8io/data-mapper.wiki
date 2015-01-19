@@ -32,6 +32,7 @@ unmarshalId | id of a Camel data-format which configures unmarshalling of a nati
 marshalId | id of a Camel data-format which configures marshalling of a Java object to a native format
 mapTo | fully-qualified name of the target model class
 mapFrom | fully-qualified name of the source model class
+dozerConfigPath | path to the Dozer configuration file for this mapping (defaults to "dozerBeanMapping.xml")
 
 ### Producer Endpoints
 Invoking the transformation component using a producer endpoint allows for one-line definition of data transformation.  The following example demonstrates how a producer endpoint could be used to perform transformation from XML to JSON within a route:
