@@ -5,7 +5,7 @@
 ## Installing Data Transformation Tooling
 Data Transformation tooling is currently distributed as an offline site assembly archive.  Follow these steps to install the tooling into your IDE:
 
-1. Download the [milestone 3 tooling archive](http://downloads.jboss.org/switchyard/staging/site-assembly-3.zip) from our m3 release build.
+1. Download the [milestone 3 tooling archive](http://downloads.jboss.org/switchyard/staging/site-assembly-m3.zip) from our m3 release build.
 2. Within Eclipse select the "Install New Software ..." menu action and 
     * Click the "Add ..." button.
     * Click on "Archive ..." and select the location of the zip you downloaded in step 1, followed by "OK".
