@@ -12,7 +12,7 @@ Add the following dependency to your project's pom.xml:
 ```
 
 ## Blueprint Configuration
-If you are deploying to Karaf, you'll need to add a dependency on any transformation features used by your application.  At a minimum, this would include ``camel-dozer`, but you will also need to add any data formats used by your transformations.  Here's an example:
+If you are deploying to Karaf, you'll need to add a dependency on any transformation features used by your application.  At a minimum, this would include ``camel-dozer``, but you will also need to add any data formats used by your transformations.  Here's an example:
 ```xml
 <features>
   <feature name="map-3" version="1.0.0-SNAPSHOT" resolver="(obr)">
