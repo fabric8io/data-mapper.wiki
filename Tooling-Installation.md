@@ -11,5 +11,6 @@ Data Transformation tooling is currently distributed as an offline site assembly
     * Click on "Archive ..." and select the location of the zip you downloaded in step 1, followed by "OK".
     * Select _Data Mapper Eclipse Feature_ in the resulting list of features.  Click on "Next >" and complete the wizard.
 
+You can also check out this [video walkthrough](https://vimeo.com/119989261) of how to install the tooling.
 
 
